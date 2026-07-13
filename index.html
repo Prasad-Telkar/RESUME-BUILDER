@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume // Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span>
+    <span class="topbar-title">resume<span class="accent">.build</span></span>
+  </div>
+  <div class="build-status" id="buildStatus">
+    <span class="build-label">STATUS</span>
+    <div class="build-track">
+      <div class="build-fill" id="buildFill"></div>
+    </div>
+    <span class="build-pct" id="buildPct">0%</span>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- ============ FORM PANEL ============ -->
+  <section class="panel form-panel">
+    <div class="panel-head">
+      <span class="panel-index">INPUT</span>
+      <h1>Build your resume</h1>
+      <p class="panel-sub">Fill the fields below — the document compiles on the right in real time.</p>
+    </div>
+
+    <form id="resumeForm">
+
+      <fieldset class="field-group">
+        <legend>01 &nbsp;Identity</legend>
+
+        <label class="field">
+          <span class="field-label">Full name</span>
+          <input type="text" id="name" placeholder="Alex Christopher" autocomplete="off">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">Phone</span>
+            <input type="tel" id="phone" placeholder="+91 654XXXXXXX" autocomplete="off">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Location</span>
+          <input type="text" id="location" placeholder="Assam, India" autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Profile summary</span>
+          <textarea id="summary" rows="3" placeholder="Pre-final year Electronics &amp; Telecommunication Engineering student focused on embedded systems and IoT..."></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>02 &nbsp;Skills</legend>
+        <p class="hint">Type a skill and press Enter to tag it.</p>
+        <input type="text" id="skillInput" class="skill-input" placeholder="e.g. Embedded C, KiCad, Python">
+        <div class="tag-list" id="tagList"></div>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>03 &nbsp;Education</legend>
+        <div id="eduList"></div>
+        <button type="button" class="add-row-btn" id="addEdu">+ Add education</button>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>04 &nbsp;Experience</legend>
+        <div id="expList"></div>
+        <button type="button" class="add-row-btn" id="addExp">+ Add experience</button>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="button" class="btn-clear" id="clearForm">Clear form</button>
+        <button type="button" class="btn-print" id="printResume">Print / Save PDF</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ PREVIEW PANEL ============ -->
+  <section class="panel preview-panel">
+    <div class="panel-head preview-head">
+      <span class="panel-index">OUTPUT</span>
+      <span class="terminal-cursor-label">rendering<span class="cursor">_</span></span>
+    </div>
+
+    <div class="resume-sheet" id="resumeSheet">
+      <div class="empty-state" id="emptyState">
+        <span class="empty-glyph">&lt;/&gt;</span>
+        <p>Nothing compiled yet.<br>Start typing on the left.</p>
+      </div>
+
+      <div class="resume-content" id="resumeContent">
+        <header class="r-header">
+          <h2 id="rName">&nbsp;</h2>
+          <div class="r-contact" id="rContact"></div>
+        </header>
+
+        <section class="r-section" id="rSummarySection">
+          <h3>Summary</h3>
+          <p id="rSummary"></p>
+        </section>
+
+        <section class="r-section" id="rSkillsSection">
+          <h3>Skills</h3>
+          <div class="r-tags" id="rSkills"></div>
+        </section>
+
+        <section class="r-section" id="rEduSection">
+          <h3>Education</h3>
+          <div id="rEdu"></div>
+        </section>
+
+        <section class="r-section" id="rExpSection">
+          <h3>Experience</h3>
+          <div id="rExp"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>>
